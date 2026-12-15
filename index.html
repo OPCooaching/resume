@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang=fr><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Livres et séries en vidéos</title><meta name=description content="De grandes œuvres racontées en vidéo. Pour chacune, une page pour s’y retrouver : la trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour."><link rel=canonical href="https://opcooaching.github.io/resume/"><meta property=og:type content=website><meta property=og:locale content=fr_FR><meta property=og:title content="Livres et séries en vidéos"><meta property=og:description content="De grandes œuvres racontées en vidéo. Pour chacune, une page pour s’y retrouver : la trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour."><meta property=og:url content="https://opcooaching.github.io/resume/"><meta property=og:image content="https://opcooaching.github.io/resume/romeo-et-juliette/affiche.jpg"><meta name=twitter:card content=summary_large_image><meta name=theme-color content="#47121d"><link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2347121d'/%3E%3Cpath d='M9 9h6.5c1 0 1.5.5 1.5 1.5V24c0-1-.6-1.5-1.5-1.5H9zM23 9h-6v15c0-1 .6-1.5 1.5-1.5H23z' fill='none' stroke='%23d2b27c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"><link rel=preload href="/resume/polices/eb-garamond-latin.woff2" as=font type=font/woff2 crossorigin><style>
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 800;font-display:swap;src:url(/resume/polices/eb-garamond-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:200 900;font-display:swap;src:url(/resume/polices/source-serif-4-latin.woff2) format('woff2')}
+:root{--encre:#211c1e;--texte:#2d2729;--doux:#665b5f;--fond:#fbfbfa;--surface:#fff;--ligne:#e3dfe0;
+--rideau:#47121d;--rideau-fonce:#3a0e17;--rideau-clair:#f3e9ea;--or:#d2b27c;--creme:#f5ece8;
+--titre:'EB Garamond',Georgia,serif;--lecture:'Source Serif 4',Georgia,serif;--r:12px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.6 var(--lecture);color:var(--texte);background:var(--fond);overflow-x:clip}
+::selection{background:#e7c9ce;color:var(--encre)}
+:focus-visible{outline:2px solid var(--rideau);outline-offset:3px;border-radius:4px}
+a{color:var(--rideau);text-underline-offset:4px;text-decoration-thickness:1px}
+.col{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.tete{background:var(--rideau);color:var(--creme);padding:clamp(44px,8vw,104px) 0 clamp(40px,6vw,72px)}
+h1{font:500 clamp(2.75rem,7vw,5rem)/1 var(--titre);letter-spacing:-0.02em;margin:0;text-wrap:balance;max-width:14ch}
+.presentation{font:400 clamp(1.1rem,1.8vw,1.3rem)/1.55 var(--lecture);max-width:56ch;margin:26px 0 0;color:#efe3de;text-wrap:pretty}
+.nombre{margin:22px 0 0;font:500 1rem/1.4 var(--lecture);font-variant:small-caps;letter-spacing:.05em;color:var(--or)}
+main{padding-bottom:24px}
+.oeuvre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;
+  padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--ligne)}
+.oeuvre:last-child{border-bottom:0}
+.affiche{display:block;border-radius:var(--r);overflow:hidden;background:#120709;aspect-ratio:16/9;
+  box-shadow:0 18px 40px -18px rgba(33,12,16,.55);transition:box-shadow .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1)}
+.affiche img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.affiche:hover{box-shadow:0 26px 48px -20px rgba(33,12,16,.6);transform:translateY(-2px)}
+.affiche:hover img{transform:scale(1.025)}
+.oeuvre h2{font:500 clamp(2.1rem,3.6vw,2.9rem)/1.05 var(--titre);color:var(--encre);margin:0;letter-spacing:-0.015em;text-wrap:balance}
+.oeuvre h2 a{color:inherit;text-decoration:none}
+.oeuvre h2 a:hover{text-decoration:underline;text-decoration-thickness:1px}
+.auteur{font:500 1.05rem/1.4 var(--lecture);font-variant:small-caps;letter-spacing:.04em;color:var(--rideau);margin:10px 0 0}
+.detail{font-size:.9rem;color:var(--doux);margin:2px 0 0}
+.phrase{margin:18px 0 0;max-width:60ch;text-wrap:pretty}
+.ouvrir{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font:500 1rem/1 var(--lecture);color:#fff;background:var(--rideau);
+  border-radius:999px;padding:13px 22px;min-height:46px;text-decoration:none;transition:background .2s ease-out}
+.ouvrir:hover{background:#5b1826}
+.ouvrir svg{transition:transform .25s cubic-bezier(.16,1,.3,1)}.ouvrir:hover svg{transform:translateX(3px)}
+.contenu{font-size:.88rem;color:var(--doux);margin:12px 0 0;max-width:46ch}
+.videos{margin-top:28px;padding-top:18px;border-top:1px solid var(--ligne)}
+.videos h3{font:500 1.3rem/1.2 var(--titre);color:var(--encre);margin:0 0 8px}
+.videos ul{list-style:none;margin:0;padding:0}
+.videos li{display:flex;align-items:flex-start;gap:12px;padding:8px 0}
+.videos .lire{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--rideau-clair);color:var(--rideau);margin-top:1px}
+.videos .nom{display:block;font-weight:500;color:var(--encre)}
+.videos a.nom{color:var(--rideau)}
+.videos .etat{display:block;font-size:.85rem;color:var(--doux);font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--ligne);margin-top:32px;padding:32px 0 56px;color:var(--doux);font-size:.85rem}
+footer p{margin:0 0 6px;max-width:72ch}footer b{font:500 1.1rem var(--titre);color:var(--encre)}
+.tete.page-perdue{min-height:100vh;min-height:100dvh;display:flex;align-items:center}.page-perdue .col{width:100%}
+.page-perdue .ouvrir{background:var(--creme);color:var(--rideau)}.page-perdue .ouvrir:hover{background:#fff}
+.page-perdue .ouvrir:focus-visible{outline-color:var(--or)}
+.perdu p{max-width:52ch}
+@media (max-width:760px){.oeuvre{grid-template-columns:1fr;gap:22px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class=tete><div class=col><h1>Livres et séries en vidéos</h1><p class=presentation>De grandes œuvres racontées en vidéo. Pour chacune, une page pour s’y retrouver : la trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour.</p></div></header><main class=col><article class=oeuvre aria-labelledby="t-romeo-et-juliette">
+<a class=affiche href="romeo-et-juliette/" tabindex=-1 aria-hidden=true><img src="romeo-et-juliette/affiche.jpg" alt="" width=1280 height=720 loading=lazy decoding=async></a>
+<div class=texte>
+<h2 id="t-romeo-et-juliette"><a href="romeo-et-juliette/">Roméo et Juliette</a></h2>
+<p class=auteur>William Shakespeare</p><p class=detail>Pièce de théâtre, vers 1595, traduction de François Guizot</p>
+<p class=phrase>À Vérone, le fils et la fille de deux familles ennemies s’aiment au premier regard, se marient en secret dès le lendemain et meurent en moins d’une semaine.</p>
+<a class=ouvrir href="romeo-et-juliette/">Ouvrir la page de l’œuvre<svg width=16 height=16 viewBox="0 0 16 16" aria-hidden=true><path d="M3 8h10M9 4l4 4-4 4" fill=none stroke=currentColor stroke-width=1.6 stroke-linecap=round stroke-linejoin=round /></svg></a>
+<p class=contenu>La trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour, et une version à imprimer.</p>
+<div class=videos><h3>La vidéo</h3><ul><li><span class=lire><svg width=12 height=12 viewBox="0 0 12 12" aria-hidden=true><path d="M3 1.8v8.4L10 6z" fill=currentColor /></svg></span><span><span class=nom>La pièce entière, en papier découpé</span><span class=etat>9 min 23 · bientôt sur YouTube</span></span></li></ul></div></div></article></main><footer><div class=col><p><b>Livres et séries en vidéos</b></p><p>Les textes des œuvres sont dans le domaine public. Les images et les voix des vidéos sont créées avec des outils d’intelligence artificielle.</p></div></footer></body></html>
