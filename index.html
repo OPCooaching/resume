@@ -17,6 +17,11 @@ h1{font:500 clamp(2.75rem,7vw,5rem)/1 var(--titre);letter-spacing:-0.02em;margin
 .logo{flex:none;width:clamp(88px,12vw,150px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px rgba(245,236,232,.9),0 16px 36px -14px rgba(0,0,0,.6)}
 @media (max-width:520px){.marque{flex-direction:column;align-items:flex-start;gap:20px}}
 .presentation{font:400 clamp(1.1rem,1.8vw,1.3rem)/1.55 var(--lecture);max-width:56ch;margin:26px 0 0;color:#efe3de;text-wrap:pretty}
+.chaine{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font:500 1rem/1 var(--lecture);color:var(--rideau);background:var(--creme);
+  border-radius:999px;padding:12px 20px 12px 14px;text-decoration:none;min-height:48px;box-sizing:border-box;transition:background .2s ease-out}
+.chaine:hover{background:#fff}.chaine:focus-visible{outline-color:var(--or)}
+.chaine svg{flex:none}.chaine .adr{display:block;margin-top:4px;font-size:.82rem;color:var(--doux);font-weight:400}
+footer a{color:var(--rideau)}
 .nombre{margin:22px 0 0;font:500 1rem/1.4 var(--lecture);font-variant:small-caps;letter-spacing:.05em;color:var(--or)}
 main{padding-bottom:24px}
 .oeuvre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;
@@ -54,7 +59,7 @@ footer p{margin:0 0 6px;max-width:72ch}footer b{font:500 1.1rem var(--titre);col
 .perdu p{max-width:52ch}
 @media (max-width:760px){.oeuvre{grid-template-columns:1fr;gap:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><header class=tete><div class=col><div class=marque><img class=logo src="/resume/logo.jpg" alt="" width=256 height=256><h1>Il était une fois un livre</h1></div><p class=presentation>De grandes œuvres racontées en vidéo. Pour chacune, une page pour s’y retrouver : la trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour.</p></div></header><main class=col><article class=oeuvre aria-labelledby="t-romeo-et-juliette">
+</style></head><body><header class=tete><div class=col><div class=marque><img class=logo src="/resume/logo.jpg" alt="" width=256 height=256><h1>Il était une fois un livre</h1></div><p class=presentation>De grandes œuvres racontées en vidéo. Pour chacune, une page pour s’y retrouver : la trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour.</p><a class=chaine href="https://www.youtube.com/@iletaitunefoisunlivre"><svg width=26 height=18 viewBox="0 0 26 18" aria-hidden=true><rect width=26 height=18 rx=5 fill="#c4302b"/><path d="M10.5 5v8l7-4z" fill="#fff"/></svg><span>Voir la chaîne YouTube <span class=adr>youtube.com/@iletaitunefoisunlivre</span></span></a></div></header><main class=col><article class=oeuvre aria-labelledby="t-romeo-et-juliette">
 <a class=affiche href="romeo-et-juliette/" tabindex=-1 aria-hidden=true><img src="romeo-et-juliette/affiche.jpg" alt="" width=1280 height=720 loading=lazy decoding=async></a>
 <div class=texte>
 <h2 id="t-romeo-et-juliette"><a href="romeo-et-juliette/">Roméo et Juliette</a></h2>
@@ -62,4 +67,4 @@ footer p{margin:0 0 6px;max-width:72ch}footer b{font:500 1.1rem var(--titre);col
 <p class=phrase>À Vérone, le fils et la fille de deux familles ennemies s’aiment au premier regard, se marient en secret dès le lendemain et meurent en moins d’une semaine.</p>
 <a class=ouvrir href="romeo-et-juliette/">Ouvrir la page de l’œuvre<svg width=16 height=16 viewBox="0 0 16 16" aria-hidden=true><path d="M3 8h10M9 4l4 4-4 4" fill=none stroke=currentColor stroke-width=1.6 stroke-linecap=round stroke-linejoin=round /></svg></a>
 <p class=contenu>La trame et les arcs narratifs, qui est lié à qui, les scènes jour après jour, et une version à imprimer.</p>
-<div class=videos><h3>La vidéo</h3><ul><li><span><span class=nom>La pièce entière, en papier découpé</span><span class=etat>9 min 37 · bientôt sur YouTube</span></span></li></ul></div></div></article></main><footer><div class=col><p><b>Il était une fois un livre</b></p><p>Les textes des œuvres sont dans le domaine public. Les images et les voix des vidéos sont créées avec des outils d’intelligence artificielle.</p></div></footer></body></html>
+<div class=videos><h3>La vidéo</h3><ul><li><span><span class=nom>La pièce entière, en papier découpé</span><span class=etat>9 min 37 · bientôt sur <a href="https://www.youtube.com/@iletaitunefoisunlivre">la chaîne YouTube</a></span></span></li></ul></div></div></article></main><footer><div class=col><p><b>Il était une fois un livre</b></p><p>Les vidéos : <a href="https://www.youtube.com/@iletaitunefoisunlivre">la chaîne YouTube « Il était une fois un livre »</a></p><p>Les textes des œuvres sont dans le domaine public. Les images et les voix des vidéos sont créées avec des outils d’intelligence artificielle.</p></div></footer></body></html>

@@ -17,6 +17,11 @@ h1{font:500 clamp(2.75rem,7vw,5rem)/1 var(--titre);letter-spacing:-0.02em;margin
 .logo{flex:none;width:clamp(88px,12vw,150px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px rgba(245,236,232,.9),0 16px 36px -14px rgba(0,0,0,.6)}
 @media (max-width:520px){.marque{flex-direction:column;align-items:flex-start;gap:20px}}
 .presentation{font:400 clamp(1.1rem,1.8vw,1.3rem)/1.55 var(--lecture);max-width:56ch;margin:26px 0 0;color:#efe3de;text-wrap:pretty}
+.chaine{display:inline-flex;align-items:center;gap:10px;margin-top:28px;font:500 1rem/1 var(--lecture);color:var(--rideau);background:var(--creme);
+  border-radius:999px;padding:12px 20px 12px 14px;text-decoration:none;min-height:48px;box-sizing:border-box;transition:background .2s ease-out}
+.chaine:hover{background:#fff}.chaine:focus-visible{outline-color:var(--or)}
+.chaine svg{flex:none}.chaine .adr{display:block;margin-top:4px;font-size:.82rem;color:var(--doux);font-weight:400}
+footer a{color:var(--rideau)}
 .nombre{margin:22px 0 0;font:500 1rem/1.4 var(--lecture);font-variant:small-caps;letter-spacing:.05em;color:var(--or)}
 main{padding-bottom:24px}
 .oeuvre{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,48px);align-items:start;
