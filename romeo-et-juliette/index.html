@@ -79,8 +79,8 @@ h2{font:500 clamp(1.9rem,3.4vw,2.6rem)/1.1 var(--titre);color:var(--encre);margi
 .carte [data-node-id] text{font:500 18px var(--titre)!important;fill:#211c1e!important}
 .carte .c-region{fill:#f7f3f2!important;stroke:#d9cfcd!important}
 .carte [data-boundary-label]{fill:#665b5f!important;font:600 15px var(--lecture)!important;font-variant:small-caps!important}
-.carte g[data-edge-id] text{font:500 14px var(--lecture)!important;paint-order:stroke;stroke:#f4f5f7;stroke-width:4px;stroke-linejoin:round}
-.carte g[data-edge-id]>rect.c-mask,[data-graph-role=structural-frame-label-mask]{display:none}
+.carte g[data-edge-id] text{font:500 14px var(--lecture)!important;stroke:none!important}
+[data-graph-role=structural-frame-label-mask]{display:none}.carte g[data-edge-id]>rect.c-mask{fill:#f4f5f7!important;opacity:.92}
 .carte [data-node-id]:hover>rect:not(.c-mask){stroke:#47121d!important}
 .carte path.lie{stroke-width:4px!important}.carte g.lie text{font-weight:700!important}
 .carte [data-node-id]:focus{outline:none}.carte [data-node-id]:focus-visible>rect:not(.c-mask){stroke:#47121d!important;stroke-width:3px!important}
@@ -1598,6 +1598,25 @@ document.querySelectorAll('.carte [data-node-id]').forEach(g => {
   g.addEventListener('click', e => { e.stopPropagation(); montrer(g.dataset.nodeId); });
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); montrer(g.dataset.nodeId); } });
 });
+// les étiquettes des liens : un fond à leur taille, et on les écarte si elles touchent une autre étiquette ou une case
+function fondsCarte() {
+  const cases = [...document.querySelectorAll('.carte [data-node-id]>rect:not(.c-mask), .carte [data-boundary-label]')].map(r => r.getBBox());
+  const posees = [], touche = (p, q) => p.x < q.x + q.width && q.x < p.x + p.width && p.y < q.y + q.height && q.y < p.y + p.height;
+  document.querySelectorAll('.carte g[data-edge-id]').forEach(gr => {
+    const t = gr.querySelector('text'), r = gr.querySelector('rect.c-mask'); if (!t || !r) return;
+    gr.removeAttribute('transform'); const b = t.getBBox(); if (!b.width) return;
+    let dy = 0;
+    for (const essai of [0, 1, -1, 2, -2, 3, -3]) {
+      dy = essai * (b.height + 3); const z = {x: b.x - 3, y: b.y - 1 + dy, width: b.width + 6, height: b.height + 2};
+      if (!posees.some(q => touche(z, q)) && !cases.some(q => touche(z, q))) break;
+    }
+    if (dy) gr.setAttribute('transform', `translate(0 ${dy})`);
+    posees.push({x: b.x - 3, y: b.y - 1 + dy, width: b.width + 6, height: b.height + 2});
+    r.setAttribute('x', b.x - 3); r.setAttribute('y', b.y - 1); r.setAttribute('width', b.width + 6); r.setAttribute('height', b.height + 2);
+  });
+}
+fondsCarte(); if (document.fonts) document.fonts.ready.then(fondsCarte);
+window.addEventListener('beforeprint', () => requestAnimationFrame(fondsCarte)); if (window.matchMedia) matchMedia('print').addEventListener?.('change', fondsCarte);
 // la carte est recadrée sur ce qu'elle contient (Archify laisse des marges vides)
 { const cs = document.querySelector('.carte svg'); let a = 1e9, b = 1e9, c = -1e9, d = -1e9;
   if (cs) { cs.querySelectorAll('[data-node-id],[data-graph-role=structural-frame],path[data-edge-id],g[data-edge-id] text,[data-boundary-label]').forEach(e => { const r = e.getBBox(); if (!r.width) return;
@@ -1653,8 +1672,9 @@ function dessiner() {
         'class': 'marque-arc', 'data-n': n, 'data-x': x(n), 'data-y': yl});
       poser(m, 1);
     });
-    const t = el('text', {x: g + 8, y: yl - 10 * fz, 'font-size': 12.5 * fz, 'font-weight': 600, fill: '#211c1e', stroke: '#fff', 'stroke-width': 4, 'stroke-linejoin': 'round', 'paint-order': 'stroke'});
-    t.textContent = a.titre;
+    const fond = el('rect', {x: g + 4, y: yl - 10 * fz - 12.5 * fz, height: 16 * fz, rx: 3, fill: '#fff', 'fill-opacity': .92});
+    const t = el('text', {x: g + 8, y: yl - 10 * fz, 'font-size': 12.5 * fz, 'font-weight': 600, fill: '#211c1e'});
+    t.textContent = a.titre; fond.setAttribute('width', t.getComputedTextLength() + 8);
   });
   el('line', {id: 'repere', x1: x(i), x2: x(i), y1: hc + 22, y2: H, stroke: '#211c1e', 'stroke-width': 1.5, 'stroke-dasharray': '3 3'});
 }
