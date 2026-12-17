@@ -103,7 +103,7 @@ footer{margin:96px 0 48px;color:var(--doux);font-size:.85rem}
 .tete{background:none;color:var(--encre);padding:0}.auteur{color:var(--rideau)}.resume{color:var(--texte);font-size:12pt}
 h1{font-size:36pt}.col{padding:0;max-width:none}
 .ecran,.imprimer,.retour,.aide,#fiche,footer,.commandes,#scene-vue,#repere{display:none!important}
-.trame{border:0;padding:0;break-inside:avoid}.papier{display:block}
+.trame{border:0;padding:0;break-inside:avoid}.papier{display:block}#dessin{max-width:100%}
 main>section{margin-top:18px}h2{font-size:20pt}
 .carte{border:0;padding:0;break-inside:avoid}.carte svg{max-height:200mm}
 .arc{break-inside:avoid;border:0}.arc summary:after{display:none}.arc summary{padding:6px 0}.corps{padding:0 0 6px 24px}
@@ -1602,6 +1602,11 @@ const ro = new ResizeObserver(() => requestAnimationFrame(() => {
   const w = svg.parentNode.clientWidth; if (w === largeur) return; largeur = w; dessiner(); montrerScene(i);
 }));
 ro.observe(svg.parentNode);
+// à l'impression, le dessin est refait à la largeur d'une page A4 (182 mm utiles), pour garder des textes lisibles
+const imprimer = () => { svg.style.width = '688px'; dessiner(); montrerScene(i); };
+const ecran = () => { svg.style.width = ''; dessiner(); montrerScene(i); };
+window.addEventListener('beforeprint', imprimer); window.addEventListener('afterprint', ecran);
+if (window.matchMedia) matchMedia('print').addEventListener?.('change', e => e.matches ? imprimer() : ecran());
 if (document.fonts) document.fonts.ready.then(() => { dessiner(); montrerScene(i); });
 }
 </script></body></html>
